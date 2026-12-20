@@ -1,22 +1,16 @@
-/* =================================
-   1. DOWNLOADED FONT
-================================= */
-
-@font-face {
-    font-family: 'pinyonscript';
-    src: url('fonts/pinyonscript.ttf') format('ttf');
-}
-@font-face {
-    font-family: 'cormorant';
-    src: url('fonts/cormorant.ttf') format('ttf');
-}
-
-/* =================================
-   1. GOOGLE FONTS
-================================= */
-
+/* GOOGLE FONTS */
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap');
 
+/* DOWNLOADED FONTS */
+@font-face {
+    font-family: 'Pinyon';
+    src: url('fonts/pinyonscript.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'Cormorant';
+    src: url('fonts/cormorant.ttf') format('truetype');
+}
 
 /* =================================
    2. COLOUR PALETTE
