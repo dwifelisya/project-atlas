@@ -1,7 +1,10 @@
-/* GOOGLE FONTS */
+
+/* =========================================
+   1. FONTS
+========================================= */
+
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap');
 
-/* DOWNLOADED FONTS */
 @font-face {
     font-family: 'Pinyon';
     src: url('fonts/pinyonscript.ttf') format('truetype');
@@ -12,9 +15,10 @@
     src: url('fonts/cormorant.ttf') format('truetype');
 }
 
-/* =================================
+
+/* =========================================
    2. COLOUR PALETTE
-================================= */
+========================================= */
 
 :root {
     --ivory: #E8DFD3;
@@ -26,34 +30,43 @@
     --muted: #77736D;
     --border: #D8CEC2;
 }
-/* =================================
-   3. BASIC RESET
-================================= */
+
+
+/* =========================================
+   3. RESET & GLOBAL STYLE
+========================================= */
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
+
 html {
     scroll-behavior: smooth;
 }
 
 body {
-    background-color: var(--ivory);
+    background: var(--ivory);
     color: var(--text);
-    font-family: 'cormorant', sans-serif;
+    font-family: 'DM Sans', sans-serif;
     line-height: 1.7;
 }
 
+a {
+    text-decoration: none;
+}
 
-/* =================================
+
+/* =========================================
    4. NAVIGATION
-================================= */
+========================================= */
 
 header {
-    background-color: var(--forest);
-    color: var(--cream);
-    padding: 20px 8%;
+    background: var(--forest);
+    padding: 22px 8%;
+    position: relative;
+    z-index: 10;
 }
 
 nav {
@@ -62,149 +75,236 @@ nav {
     align-items: center;
 }
 
-nav h1 {
+.logo {
     font-family: 'Playfair Display', serif;
-    font-size: 1.7rem;
-    font-weight: 500;
-}
-
-nav ul {
-    display: flex;
-    gap: 30px;
-    list-style: none;
-}
-
-nav a {
+    font-size: 1.4rem;
+    letter-spacing: 2px;
     color: var(--cream);
-    text-decoration: none;
-    font-size: 0.9rem;
+}
+
+.nav-links {
+    display: flex;
+    gap: 35px;
+}
+
+.nav-links a {
+    color: var(--cream);
+    font-size: 0.82rem;
+    letter-spacing: 1px;
     transition: color 0.3s ease;
 }
 
-nav a:hover {
+.nav-links a:hover {
     color: var(--mauve);
 }
 
 
-/* =================================
-   5. HERO SECTION
-================================= */
+/* =========================================
+   5. OPENING SCREEN
+========================================= */
 
 .hero {
-    min-height: 75vh;
-    padding: 100px 10%;
+    min-height: 88vh;
+    padding: 90px 10% 35px;
+
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    background: linear-gradient(
-        135deg,
-        var(--forest),
-        #354B3E
-    );
-    color: var(--cream);
+    justify-content: space-between;
+
     position: relative;
     overflow: hidden;
+
+    color: var(--forest);
+
+    background:
+        radial-gradient(
+            ellipse at 85% 20%,
+            rgba(181, 141, 145, 0.18),
+            transparent 35%
+        ),
+        radial-gradient(
+            ellipse at 10% 85%,
+            rgba(38, 59, 49, 0.09),
+            transparent 35%
+        ),
+        var(--cream);
 }
 
-.hero p {
-    color: var(--mauve);
-    letter-spacing: 3px;
-    font-size: 0.75rem;
+/* Decorative inner frame */
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 22px;
+    border: 1px solid rgba(84, 45, 67, 0.35);
+    pointer-events: none;
+}
+
+/* Decorative botanical symbol */
+
+.hero::after {
+    content: "❧";
+    position: absolute;
+    right: 10%;
+    top: 12%;
+
+    font-family: 'Pinyon', serif;
+    font-size: clamp(8rem, 20vw, 17rem);
+    color: rgba(84, 45, 67, 0.16);
+
+    transform: rotate(-20deg);
+    pointer-events: none;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 850px;
+    margin-top: 35px;
+}
+
+.hero .eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 4px;
     text-transform: uppercase;
-    margin-bottom: 20px;
+    color: var(--plum);
+    margin-bottom: 30px;
 }
 
-.hero h2 {
-    font-family: 'pinyonscript', serif;
-    font-size: clamp(2.5rem, 6vw, 5rem);
+.hero h1 {
+    font-family: 'Cormorant', 'Playfair Display', serif;
+    font-size: clamp(5rem, 11vw, 10rem);
     font-weight: 400;
-    line-height: 1.15;
-    max-width: 750px;
-    margin-bottom: 25px;
-}
-
-.hero h2 span {
-    color: var(--mauve);
-    font-style: italic;
-}
-
-.hero .description {
-    max-width: 550px;
-    color: #E0DDD4;
+    line-height: 0.85;
+    letter-spacing: -5px;
     margin-bottom: 35px;
 }
 
-
-/* =================================
-   6. BUTTON
-================================= */
-
-.button {
+.hero h1 span {
     display: inline-block;
-    width: fit-content;
-    padding: 12px 25px;
-    background-color: var(--cream);
-    color: var(--forest);
-    border-radius: 3px;
-    text-decoration: none;
-    font-size: 0.9rem;
-    transition: all 0.3s ease;
-}
-
-.button:hover {
-    background-color: var(--mauve);
-    color: white;
-    transform: translateY(-3px);
-}
-
-
-/* =================================
-   7. GENERAL SECTIONS
-================================= */
-
-section {
-    padding: 85px 10%;
-}
-
-.section-title {
-    font-family: 'Playfair Display', serif;
-    color: var(--forest);
-    font-size: 2.5rem;
+    font-family: 'Pinyon', cursive;
+    font-size: 1.25em;
     font-weight: 400;
-    margin-bottom: 12px;
+    font-style: normal;
+    color: var(--plum);
+    letter-spacing: 0;
+    margin-left: 12%;
 }
 
-.section-description {
+.hero-description {
+    max-width: 390px;
+    font-size: 0.9rem;
+    line-height: 1.9;
     color: var(--muted);
     margin-bottom: 35px;
 }
 
 
-/* =================================
-   8. SEARCH BAR
-================================= */
+/* =========================================
+   6. EXPLORE BUTTON
+========================================= */
+
+.explore-button {
+    display: inline-block;
+    padding: 13px 27px;
+
+    border: 1px solid var(--forest);
+    border-radius: 50px;
+
+    color: var(--forest);
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+
+    transition: all 0.35s ease;
+}
+
+.explore-button:hover {
+    background: var(--forest);
+    color: var(--cream);
+    transform: translateY(-4px);
+}
+
+
+/* =========================================
+   7. HERO FOOTER
+========================================= */
+
+.hero-footer {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+    color: var(--muted);
+}
+
+
+/* =========================================
+   8. GENERAL SECTIONS
+========================================= */
+
+section:not(.hero) {
+    padding: 100px 10%;
+}
+
+.eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+    color: var(--plum);
+    margin-bottom: 18px;
+}
+
+section h2 {
+    font-family: 'Cormorant', 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 400;
+    line-height: 1.15;
+    color: var(--forest);
+    margin-bottom: 20px;
+}
+
+section:not(.hero) p {
+    color: var(--muted);
+}
+
+
+/* =========================================
+   9. ASSIGNMENTS & PROJECTS
+========================================= */
+
+.assignments,
+.projects {
+    background: var(--ivory);
+}
 
 #searchInput {
     width: 100%;
     max-width: 500px;
-    padding: 14px 18px;
-    margin-bottom: 35px;
-    background-color: var(--cream);
+
+    padding: 15px 20px;
+    margin: 35px 0;
+
     border: 1px solid var(--border);
-    border-radius: 4px;
-    font-family: inherit;
-    font-size: 0.9rem;
+    border-radius: 50px;
+
+    background: var(--cream);
+    color: var(--text);
+
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
     outline: none;
 }
 
 #searchInput:focus {
     border-color: var(--forest);
 }
-
-
-/* =================================
-   9. ASSIGNMENT & PROJECT CARDS
-================================= */
 
 #assignmentList,
 #projectList {
@@ -217,89 +317,134 @@ section {
 }
 
 .card {
-    background-color: var(--cream);
-    padding: 28px;
+    background: var(--cream);
+    padding: 30px;
+
     border: 1px solid var(--border);
-    border-radius: 5px;
+    border-radius: 3px;
+
     transition: transform 0.3s ease,
                 box-shadow 0.3s ease;
 }
 
 .card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 12px 25px rgba(38, 59, 49, 0.08);
+    transform: translateY(-7px);
+    box-shadow: 0 15px 30px rgba(38, 59, 49, 0.1);
 }
 
 .card h3 {
-    font-family: 'Playfair Display', serif;
-    color: var(--forest);
-    font-size: 1.4rem;
+    font-family: 'Cormorant', serif;
+    font-size: 1.8rem;
     font-weight: 500;
-    margin-bottom: 10px;
+    color: var(--forest);
+    margin-bottom: 12px;
 }
 
 .card p {
-    color: var(--muted);
     font-size: 0.9rem;
 }
 
 
-/* =================================
-   10. ABOUT SECTION
-================================= */
+/* =========================================
+   10. ABOUT
+========================================= */
 
 #about {
-    background-color: var(--cream);
+    background: var(--cream);
+    position: relative;
 }
 
 #about p {
-    max-width: 700px;
-    color: var(--muted);
+    max-width: 650px;
+    line-height: 2;
 }
 
 
-/* =================================
+/* =========================================
    11. FOOTER
-================================= */
+========================================= */
 
 footer {
-    background-color: var(--forest);
+    background: var(--forest);
     color: var(--cream);
     text-align: center;
-    padding: 30px 10%;
-    font-size: 0.85rem;
+    padding: 35px 10%;
+    font-size: 0.8rem;
+}
+
+footer p + p {
+    color: var(--mauve);
+    margin-top: 5px;
 }
 
 
-/* =================================
+/* =========================================
    12. RESPONSIVE DESIGN
-================================= */
+========================================= */
 
 @media (max-width: 768px) {
 
     header {
-        padding: 18px 6%;
+        padding: 18px 7%;
     }
 
     nav {
         flex-direction: column;
-        gap: 15px;
+        gap: 18px;
     }
 
-    nav ul {
-        gap: 15px;
+    .nav-links {
+        gap: 17px;
         flex-wrap: wrap;
         justify-content: center;
     }
 
     .hero {
-        min-height: 65vh;
-        padding: 75px 7%;
+        min-height: 78vh;
+        padding: 85px 9% 30px;
     }
 
-    section {
-        padding: 65px 7%;
+    .hero::before {
+        inset: 12px;
     }
+
+    .hero h1 {
+        font-size: clamp(4rem, 16vw, 6rem);
+        letter-spacing: -2px;
+    }
+
+    .hero h1 span {
+        margin-left: 5%;
+    }
+
+    .hero::after {
+        right: 5%;
+        top: 10%;
+        font-size: 8rem;
+    }
+
+    .hero-footer {
+        font-size: 0.5rem;
+        letter-spacing: 1px;
+    }
+
+    section:not(.hero) {
+        padding: 70px 8%;
+    }
+}
+
+@media (max-width: 400px) {
+
+    .hero-footer {
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+
+    .nav-links {
+        gap: 12px;
+    }
+}
+
 
     .section-title {
         font-size: 2rem;
