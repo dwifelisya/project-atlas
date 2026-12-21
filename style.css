@@ -1,0 +1,496 @@
+
+/* =========================================
+   1. FONTS
+========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap');
+
+@font-face {
+    font-family: 'Pinyon';
+    src: url('fonts/pinyonscript.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'Cormorant';
+    src: url('fonts/cormorant.ttf') format('truetype');
+}
+
+
+/* =========================================
+   2. COLOUR PALETTE
+========================================= */
+
+:root {
+    --ivory: #E8DFD3;
+    --cream: #F8F4ED;
+    --forest: #263B31;
+    --plum: #542D43;
+    --mauve: #B58D91;
+    --text: #3C4039;
+    --muted: #77736D;
+    --border: #D8CEC2;
+}
+
+
+/* =========================================
+   3. RESET & GLOBAL STYLE
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--ivory);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    line-height: 1.7;
+}
+
+a {
+    text-decoration: none;
+}
+
+
+/* =========================================
+   4. NAVIGATION
+========================================= */
+
+header {
+    background: var(--forest);
+    padding: 22px 8%;
+    position: relative;
+    z-index: 10;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    letter-spacing: 2px;
+    color: var(--cream);
+}
+
+.nav-links {
+    display: flex;
+    gap: 35px;
+}
+
+.nav-links a {
+    color: var(--cream);
+    font-size: 0.82rem;
+    letter-spacing: 1px;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: var(--mauve);
+}
+
+
+/* =========================================
+   5. OPENING SCREEN
+========================================= */
+
+.hero {
+    min-height: 88vh;
+    padding: 90px 10% 35px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    position: relative;
+    overflow: hidden;
+
+    color: var(--forest);
+
+    background:
+        radial-gradient(
+            ellipse at 85% 20%,
+            rgba(181, 141, 145, 0.18),
+            transparent 35%
+        ),
+        radial-gradient(
+            ellipse at 10% 85%,
+            rgba(38, 59, 49, 0.09),
+            transparent 35%
+        ),
+        var(--cream);
+}
+
+/* Decorative inner frame */
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 22px;
+    border: 1px solid rgba(84, 45, 67, 0.35);
+    pointer-events: none;
+}
+
+/* Decorative botanical symbol */
+
+.hero::after {
+    content: "❧";
+    position: absolute;
+    right: 10%;
+    top: 12%;
+
+    font-family: 'Pinyon', serif;
+    font-size: clamp(8rem, 20vw, 17rem);
+    color: rgba(84, 45, 67, 0.16);
+
+    transform: rotate(-20deg);
+    pointer-events: none;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 850px;
+    margin-top: 35px;
+}
+
+.hero .eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--plum);
+    margin-bottom: 30px;
+}
+
+.hero h1 {
+    font-family: 'Cormorant', 'Playfair Display', serif;
+    font-size: clamp(5rem, 11vw, 10rem);
+    font-weight: 400;
+    line-height: 0.85;
+    letter-spacing: -5px;
+    margin-bottom: 35px;
+}
+
+.hero h1 span {
+    display: inline-block;
+    font-family: 'Pinyon', cursive;
+    font-size: 1.25em;
+    font-weight: 400;
+    font-style: normal;
+    color: var(--plum);
+    letter-spacing: 0;
+    margin-left: 12%;
+}
+
+.hero-description {
+    max-width: 390px;
+    font-size: 0.9rem;
+    line-height: 1.9;
+    color: var(--muted);
+    margin-bottom: 35px;
+}
+
+
+/* =========================================
+   6. EXPLORE BUTTON
+========================================= */
+
+.explore-button {
+    display: inline-block;
+    padding: 13px 27px;
+
+    border: 1px solid var(--forest);
+    border-radius: 50px;
+
+    color: var(--forest);
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+
+    transition: all 0.35s ease;
+}
+
+.explore-button:hover {
+    background: var(--forest);
+    color: var(--cream);
+    transform: translateY(-4px);
+}
+
+
+/* =========================================
+   7. HERO FOOTER
+========================================= */
+
+.hero-footer {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+    color: var(--muted);
+}
+
+
+/* =========================================
+   8. GENERAL SECTIONS
+========================================= */
+
+section:not(.hero) {
+    padding: 100px 10%;
+}
+
+.eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+    color: var(--plum);
+    margin-bottom: 18px;
+}
+
+section h2 {
+    font-family: 'Cormorant', 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 400;
+    line-height: 1.15;
+    color: var(--forest);
+    margin-bottom: 20px;
+}
+
+section:not(.hero) p {
+    color: var(--muted);
+}
+
+
+/* =========================================
+   9. ASSIGNMENTS & PROJECTS
+========================================= */
+
+.assignments,
+.projects {
+    background: var(--ivory);
+}
+
+#searchInput {
+    width: 100%;
+    max-width: 500px;
+
+    padding: 15px 20px;
+    margin: 35px 0;
+
+    border: 1px solid var(--border);
+    border-radius: 50px;
+
+    background: var(--cream);
+    color: var(--text);
+
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    outline: none;
+}
+
+#searchInput:focus {
+    border-color: var(--forest);
+}
+
+#assignmentList,
+#projectList {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(240px, 1fr)
+    );
+    gap: 25px;
+}
+
+.card {
+    background: var(--cream);
+    padding: 30px;
+
+    border: 1px solid var(--border);
+    border-radius: 3px;
+
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 15px 30px rgba(38, 59, 49, 0.1);
+}
+
+.card h3 {
+    font-family: 'Cormorant', serif;
+    font-size: 1.8rem;
+    font-weight: 500;
+    color: var(--forest);
+    margin-bottom: 12px;
+}
+
+.card p {
+    font-size: 0.9rem;
+}
+
+
+/* =========================================
+   10. ABOUT
+========================================= */
+
+#about {
+    background: var(--cream);
+    position: relative;
+}
+
+#about p {
+    max-width: 650px;
+    line-height: 2;
+}
+
+
+/* =========================================
+   11. FOOTER
+========================================= */
+
+footer {
+    background: var(--forest);
+    color: var(--cream);
+    text-align: center;
+    padding: 35px 10%;
+    font-size: 0.8rem;
+}
+
+footer p + p {
+    color: var(--mauve);
+    margin-top: 5px;
+}
+
+
+/* =========================================
+   12. RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 768px) {
+
+    header {
+        padding: 18px 7%;
+    }
+
+    nav {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .nav-links {
+        gap: 17px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero {
+        min-height: 78vh;
+        padding: 85px 9% 30px;
+    }
+
+    .hero::before {
+        inset: 12px;
+    }
+
+    .hero h1 {
+        font-size: clamp(4rem, 16vw, 6rem);
+        letter-spacing: -2px;
+    }
+
+    .hero h1 span {
+        margin-left: 5%;
+    }
+
+    .hero::after {
+        right: 5%;
+        top: 10%;
+        font-size: 8rem;
+    }
+
+    .hero-footer {
+        font-size: 0.5rem;
+        letter-spacing: 1px;
+    }
+
+    section:not(.hero) {
+        padding: 70px 8%;
+    }
+}
+
+@media (max-width: 400px) {
+
+    .hero-footer {
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+
+    .nav-links {
+        gap: 12px;
+    }
+}
+
+
+    .section-title {
+        font-size: 2rem;
+    }
+
+
+/* ===== GAME OPENING ===== */
+#game { position: fixed; inset: 0; z-index: 100; overflow: hidden; color: #c9ced8;
+    background: radial-gradient(ellipse at 70% 75%, #5a2e27 0, #16233f 35%, #070a14 75%);
+    font-family: 'Inter', sans-serif; transition: opacity .6s, visibility .6s; }
+#game.closed { opacity: 0; visibility: hidden; }
+#embers, .bg-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* castle silhouette drawn with CSS */
+.castle { position: absolute; bottom: 0; right: 0; width: min(900px, 100%); height: 48%; background: #04060c;
+    clip-path: polygon(0 100%,12% 82%,24% 86%,30% 55%,34% 55%,36% 34%,38% 55%,44% 58%,44% 38%,49% 38%,52% 0,55% 38%,60% 38%,60% 60%,68% 56%,71% 22%,74% 56%,80% 60%,80% 46%,87% 46%,87% 68%,100% 62%,100% 100%); }
+
+.screen { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center;
+    padding: 8%; opacity: 0; visibility: hidden; transform: scale(1.06); transition: .8s ease; }
+[data-screen="loading"] .loading, [data-screen="title"] .title, [data-screen="menu"] .menu
+    { opacity: 1; visibility: visible; transform: none; }
+
+.loading { justify-content: flex-end; align-items: flex-end; font-family: 'Cinzel', serif; }
+.bar { width: min(280px, 70%); height: 2px; background: #2a344c; }
+#fill { height: 100%; width: 0; background: #cdb47a; }
+
+.title { align-items: center; text-align: center; }
+.title h1 { font: 700 clamp(2.4rem, 9vw, 7rem)/1.1 'Cinzel', serif; letter-spacing: .12em;
+    background: linear-gradient(#fff6dc, #cdb47a 55%, #6f5a30); -webkit-background-clip: text; background-clip: text; color: transparent; }
+#game button { background: none; border: 0; color: inherit; font-family: 'Cinzel', serif; cursor: pointer; }
+#startButton { margin-top: 12vh; font-size: 1.1rem; letter-spacing: .2em; animation: blink 1.6s ease-in-out infinite alternate; }
+@keyframes blink { from { opacity: .35; } }
+
+.items { display: flex; flex-direction: column; align-items: flex-start; }
+.items button { font-size: clamp(1.8rem, 6vmin, 4rem); line-height: 1.5; padding: 0 60px 0 20px; opacity: .55; transition: .25s; }
+.items button:nth-child(2), .items button:nth-child(4) { margin-left: 4%; }
+.items button:nth-child(3) { margin-left: 8%; }
+#game .items button.active { opacity: 1; color: #fff6dc; transform: translateX(24px);
+    background: linear-gradient(90deg, rgba(205,180,122,.45), transparent);
+    clip-path: polygon(0 50%, 14px 0, 100% 0, 100% 100%, 14px 100%); }
+#info { margin-top: 24px; max-width: 420px; color: #c9ced8; }
+.hints { position: absolute; bottom: 24px; right: 24px; font-size: .75rem; }
+
+#backToMenu { position: fixed; right: 20px; bottom: 20px; z-index: 50; padding: 10px 22px; cursor: pointer;
+    background: #070a14; color: #cdb47a; border: 1px solid #cdb47a; font-family: 'Cinzel', serif; }
+#game button:focus-visible { outline: 1px solid #cdb47a; }
+
+@media (prefers-reduced-motion: reduce) { #game *, #game { animation: none !important; transition: none !important; } #embers { display: none; } }
+#game.closed .screen { visibility: hidden; }

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dwi Felisya | Project Atlas</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter&display=swap" rel="stylesheet">
+
+    <!-- Connect CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Connect JavaScript -->
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- ===== GAME OPENING ===== -->
+    <div id="game" data-screen="loading">
+        <!-- Optional video background: remove these comment marks and add the file
+        <video class="bg-video" src="assets/title-loop.mp4" autoplay muted loop playsinline></video>
+        -->
+        <canvas id="embers"></canvas>
+        <div class="castle"></div>
+
+        <div class="screen loading">
+            <p id="percent">0%</p>
+            <div class="bar"><div id="fill"></div></div>
+        </div>
+
+        <div class="screen title">
+            <h1>PROJECT ATLAS</h1>
+            <p>A chronicle of Dwi Felisya</p>
+            <button id="startButton" type="button">Press Enter to begin</button>
+        </div>
+
+        <div class="screen menu">
+            <div class="items">
+                <button type="button" data-info="The one behind this chronicle." data-go="about">Profile</button>
+                <button type="button" data-info="Abilities are still being written.">Abilities</button>
+                <button type="button" data-info="Coursework and academic activities." data-go="assignments">Quest Journal</button>
+                <button type="button" data-info="Projects and creative work." data-go="projects">Archives</button>
+                <button type="button" data-info="Instagram @beavtifel, dwifelisya@gmail.com">Contact</button>
+            </div>
+            <p id="info" aria-live="polite"></p>
+            <p class="hints">↑ ↓ Select &nbsp; Enter Confirm &nbsp; Esc Back</p>
+        </div>
+    </div>
+    <button id="backToMenu" type="button">Menu</button>
+
+    <!-- Navigation -->
+    <header>
+        <nav>
+            <a href="#" class="logo">PROJECT ATLAS.</a>
+
+            <div class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#assignments">Assignments</a>
+                <a href="#projects">Projects</a>
+                <a href="#about">About</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Homepage -->
+    <main>
+
+<!-- Homepage / Opening Screen -->
+<section id="home" class="hero">
+
+    <div class="hero-content">
+
+        <p class="eyebrow">
+            WELCOME TO MY LITTLE CORNER
+        </p>
+
+        <h1>
+            Get to know<br>
+            <span>me.</span>
+        </h1>
+
+        <p class="hero-description">
+            A personal space where I share my journey,
+            interests, academic life, and little discoveries.
+        </p>
+
+        <a href="#about" class="explore-button">
+            Discover more ↓
+        </a>
+
+    </div>
+
+    <div class="hero-footer">
+        <span>PROJECT ATLAS</span>
+        <span>SCROLL TO EXPLORE</span>
+        <span>EST. 2026</span>
+    </div>
+
+</section>
+
+        <!-- Assignments -->
+        <section id="assignments" class="assignments">
+
+            <p class="eyebrow">01 / ACADEMIC ARCHIVE</p>
+
+            <h2>My Assignments</h2>
+
+            <p>
+                Explore my coursework and academic activities.
+            </p>
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search assignments..."
+            >
+
+            <div id="assignmentList">
+
+                <!-- Assignment cards will go here -->
+
+            </div>
+
+        </section>
+
+        <!-- Projects -->
+        <section id="projects" class="projects">
+
+            <p class="eyebrow">02 / CREATIVE WORK</p>
+
+            <h2>My Projects</h2>
+
+            <p>
+                A showcase of things I've created and explored.
+            </p>
+
+            <div id="projectList">
+
+                <!-- Project cards will go here -->
+
+            </div>
+
+        </section>
+
+        <!-- About -->
+        <section id="about" class="about">
+
+            <p class="eyebrow">03 / ABOUT THIS ARCHIVE</p>
+
+            <h2>Learning is a continuous journey.</h2>
+
+            <p>
+                Project Atlas is a digital space to document
+                my learning progress, ideas, and experiences.
+            </p>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 Project Atlas. All rights reserved.</p>
+        <p>Learning, exploring, and creating.</p>
+    </footer>
+
+</body>
+</html>
